@@ -25,7 +25,7 @@ function draw(cv,p,kind){
   pcs.sort((a,b)=>(a[1]-a[0])-(b[1]-b[0]));
   // soft shadows (shapes drawn far off-canvas, only the blurred shadow lands here)
   set(-4000);
-  c.shadowColor="rgba(0,0,0,.16)";c.shadowBlur=24*k*dpr;c.shadowOffsetY=(4000+30*k)*dpr;c.fillStyle="#000";
+  c.shadowColor=SHADOW;c.shadowBlur=24*k*dpr;c.shadowOffsetY=(4000+30*k)*dpr;c.fillStyle="#000";
   pcs.forEach(q=>{rr(c,q[0]-q[2]/2,q[1]-q[3]/2,q[2],q[3],14);c.fill()});
   c.shadowColor="transparent";c.shadowBlur=0;c.shadowOffsetY=0;
   pcs.forEach(q=>{
@@ -39,6 +39,7 @@ function draw(cv,p,kind){
   if(kind===0){c.font="13px 'JetBrains Mono',monospace";c.textAlign="right";c.fillStyle=p.tc;c.globalAlpha=.75;c.fillText(p.n,W/2-28,H/2-20);c.globalAlpha=1}
   if(kind===2){c.fillStyle="#d8d8cf";[[-.12,-.06,.1,.1],[.04,.02,.07,.07],[.13,-.07,.05,.05]].forEach(q=>c.fillRect(q[0]*W,q[1]*H,q[2]*W,q[3]*H))}
 }
+const SHADOW="rgba(61,130,255,.28)"; // soft blue under-glow (dark theme). Light theme used "rgba(0,0,0,.16)"
 // Does this browser really blur with ctx.filter? (Safari/iOS: no, it is disabled by default.) Tested once by drawing.
 const NATIVE_BLUR=(()=>{try{
   const t=document.createElement("canvas");t.width=t.height=9;const c=t.getContext("2d");

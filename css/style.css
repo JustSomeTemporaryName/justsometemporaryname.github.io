@@ -1,13 +1,19 @@
 :root{
-  color-scheme:light;
-  --bg:#f6f6f4; --fg:#0a0a0a; --mute:#8a8a86; --line:#dcdcd8; --accent:#ff4d00;
+  color-scheme:dark;
+  /* dark theme, sampled from the reference photos: night-city navy, window-glow blue, PS2 electric blue */
+  --bg:#060b18;       /* deep night navy (photos 1-3 shadows) */
+  --surface:#0d1829;  /* raised bits: pager, back arrow */
+  --fg:#e8f0ff;       /* cool white, like a lit screen */
+  --mute:#6f8db3;     /* dusty city-light blue */
+  --line:#1d3558;
+  --accent:#3d82ff;   /* PS2 / skyline glow blue. Previous accent: #ff4d00 (orange) */
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --sans:"Space Grotesk",system-ui,-apple-system,Helvetica,Arial,sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box;margin:0}
 body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--mono);overflow:hidden;user-select:none;-webkit-user-select:none}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
@@ -28,12 +34,13 @@ header a{transition:color .15s}header a.on{color:var(--fg)}
 @property --p{syntax:"<number>";inherits:false;initial-value:0}
 @property --h{syntax:"<number>";inherits:false;initial-value:0}
 .item{position:absolute;left:46%;top:41%;display:block;pointer-events:none;
+  --dim:calc(1 - var(--p)*.6); /* blurred = receding: dimmed to 40%, which also keeps header/menu text readable over the blurred main product */
   --g:clamp(0,calc(var(--p)*8),1); /* lower layers appear at once as the move starts (no halo pop) */
   transition:transform .9s cubic-bezier(.2,.8,.2,1),--p .9s cubic-bezier(.35,0,.3,1),--h .3s ease;will-change:transform,opacity}
-.l0{opacity:calc(var(--h)*clamp(0,calc(1 - var(--p)*3),1))}
-.l1{opacity:calc(var(--h)*min(var(--g),clamp(0,calc(2 - var(--p)*3),1)))}
-.l2{opacity:calc(var(--h)*min(var(--g),clamp(0,calc(3 - var(--p)*3),1)))}
-.l3{opacity:calc(var(--h)*var(--g))}
+.l0{opacity:calc(var(--h)*var(--dim)*clamp(0,calc(1 - var(--p)*3),1))}
+.l1{opacity:calc(var(--h)*var(--dim)*min(var(--g),clamp(0,calc(2 - var(--p)*3),1)))}
+.l2{opacity:calc(var(--h)*var(--dim)*min(var(--g),clamp(0,calc(3 - var(--p)*3),1)))}
+.l3{opacity:calc(var(--h)*var(--dim)*var(--g))}
 
 .panel{position:fixed;z-index:20;right:28px;bottom:76px;width:min(380px,calc(100vw - 56px))}
 .panel{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -43,23 +50,23 @@ header a{transition:color .15s}header a.on{color:var(--fg)}
 .specs div{border-top:1px solid var(--fg);padding-top:8px}
 .specs b{display:block;font-family:var(--mono);font-weight:400;font-size:20px}
 .specs small{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
-.chip{display:inline-block;border:1px solid var(--line);padding:5px 9px;font-size:12px;color:#444;margin-bottom:18px}
+.chip{display:inline-block;border:1px solid var(--line);padding:5px 9px;font-size:12px;color:var(--mute);margin-bottom:18px}
 .panel p{color:var(--mute);font-size:13px;line-height:1.6;margin-bottom:22px}
 .add{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--fg);color:var(--bg);border:0;border-radius:6px;padding:20px 18px;font-family:var(--mono);font-size:13px;cursor:pointer;transition:background .2s}
 .add s{opacity:.55;margin-right:10px;font-size:13px}.add b{font-weight:700}
 
-.pager{position:fixed;z-index:20;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border-radius:30px;padding:4px}
+.pager{position:fixed;z-index:20;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--surface);border-radius:30px;padding:4px}
 .pager span{cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}
 .pager span{transition:color .15s}
 .pager em{font-style:normal;padding:0 8px}
 /* back arrow: its own white circle just left of the pager (absolute, so ‹ n of n › never shifts); only on the version screen */
-.pager span.bk{position:absolute;right:calc(100% + 8px);top:0;width:40px;height:40px;background:#fff;opacity:0;pointer-events:none;transition:opacity .3s,color .15s,background .15s}
+.pager span.bk{position:absolute;right:calc(100% + 8px);top:0;width:40px;height:40px;background:var(--surface);opacity:0;pointer-events:none;transition:opacity .3s,color .15s,background .15s}
 .cfg .pager span.bk{opacity:1;pointer-events:auto}
 
 /* hover colours only where a real pointer exists, so taps on a phone don't leave buttons stuck orange */
 @media (hover:hover){
   header a:hover{color:var(--accent)!important}
-  .cart:hover{background:var(--accent);color:#fff!important}
+  .cart:hover{background:var(--accent);color:var(--bg)!important}
   .tree span:hover{color:var(--accent)!important}
   .add:hover{background:var(--accent)}
   .pager span:hover{background:var(--bg);color:var(--accent)}
